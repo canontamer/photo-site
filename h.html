@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRIS — фотограф. Портреты, свадьбы, бренды</title>
+  <meta name="description" content="Apple-inspired сайт-визитка для фотографа: портфолио, услуги, цены, отзывы, контакты." />
+
+  <style>
+    :root{
+      --bg0:#06070b;
+      --bg1:#0b1020;
+      --card: rgba(255,255,255,.06);
+      --line: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --muted2: rgba(255,255,255,.52);
+      --shadow: 0 30px 80px rgba(0,0,0,.55);
+      --radius: 26px;
+      --max: 1180px;
+
+      --accent: #7c5cff;
+      --accent2:#22c55e;
+      --accent3:#38bdf8;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 8%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(800px 450px at 85% 12%, rgba(56,189,248,.25), transparent 55%),
+        radial-gradient(900px 650px at 50% 90%, rgba(34,197,94,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1) 60%, #05060a);
+      overflow-x:hidden;
+    }
+
+    a{ color: inherit; text-decoration:none; }
+    img{ display:block; max-width:100%; }
+
+    .container{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; }
+
+    /* subtle noise */
+    .noise{
+      pointer-events:none;
+      position:fixed; inset:0;
+      opacity:.07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    /* Top nav (Apple-ish) */
+    header{
+      position: sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(16px);
+      background: rgba(6,7,11,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding: 12px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .mark{
+      width:36px; height:36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(56,189,248,.95));
+      box-shadow: 0 14px 35px rgba(124,92,255,.25);
+      display:grid; place-items:center;
+      font-weight:900;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:14px;
+      margin:0; padding:0;
+      align-items:center;
+    }
+    nav a{
+      padding:10px 10px;
+      color: var(--muted);
+      border-radius: 14px;
+      transition: .18s ease;
+      font-weight: 550;
+      font-size: 14px;
+    }
+    nav a:hover{
+      color: var(--text);
+      background: rgba(255,255,255,.05);
+    }
+
+    .nav-right{ display:flex; gap:10px; align-items:center; }
+    .btn{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-weight: 650;
+      cursor:pointer;
+      transition:.18s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      white-space:nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.08); }
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, rgba(124,92,255,1), rgba(56,189,248,1));
+      box-shadow: 0 18px 45px rgba(124,92,255,.25);
+    }
+    .btn.primary:hover{ filter: brightness(1.06); }
+
+    .burger{ display:none; }
+    .mobile{ display:none; padding: 10px 0 16px; border-top: 1px solid rgba(255,255,255,.08); }
+    .mobile a{ display:block; padding: 10px 0; color: var(--muted); }
+    .mobile a:hover{ color: var(--text); }
+
+    @media (max-width: 860px){
+      nav ul{ display:none; }
+      .burger{ display:inline-flex; }
+    }
+
+    /* Hero */
+    .hero{
+      position:relative;
+      padding: 70px 0 26px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 14px;
+      backdrop-filter: blur(12px);
+    }
+    .kdot{
+      width:9px; height:9px; border-radius:999px;
+      background: var(--accent2);
+      box-shadow: 0 0 0 4px rgba(34,197,94,.14);
+    }
+
+    h1{
+      margin: 14px 0 10px;
+      font-size: clamp(40px, 5vw, 72px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+    .sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(17px, 1.6vw, 20px);
+      line-height: 1.6;
+      max-width: 62ch;
+    }
+    .hero-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px; }
+
+    .hero-card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      min-height: 520px;
+    }
+
+    /* Big photo with parallax-ish effect */
+    .hero-photo{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(6,7,11,.0), rgba(6,7,11,.8) 70%, rgba(6,7,11,.95)),
+        url("https://images.unsplash.com/photo-1520975661595-6453be3f7070?auto=format&fit=crop&w=1800&q=80");
+      background-size: cover;
+      background-position: center;
+      transform: translateY(var(--p, 0px)) scale(1.03);
+      transition: transform .08s linear;
+      will-change: transform;
+    }
+    .hero-overlay{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 420px at 30% 22%, rgba(124,92,255,.25), transparent 60%),
+        radial-gradient(800px 460px at 80% 20%, rgba(56,189,248,.18), transparent 55%);
+      mix-blend-mode: screen;
+      opacity:.8;
+    }
+    .hero-info{
+      position:absolute;
+      left: 18px; right: 18px; bottom: 18px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 520px){
+      .hero-info{ grid-template-columns: 1fr; }
+    }
+
+    .glass{
+      padding: 14px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(10,12,20,.55);
+      backdrop-filter: blur(14px);
+    }
+    .glass b{ display:block; font-size: 16px; }
+    .glass small{ display:block; margin-top: 4px; color: var(--muted); line-height: 1.4; }
+
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat{
+      padding: 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    .stat strong{ display:block; font-size: 18px; }
+    .stat span{ color: var(--muted2); font-size: 13px; }
+
+    /* Section headers */
+    section{ padding: 64px 0; }
+    .head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    h2{
+      margin:0;
+      font-size: clamp(26px, 2.8vw, 38px);
+      letter-spacing: -0.02em;
+    }
+    .hint{ margin:0; color: var(--muted); max-width: 70ch; line-height: 1.5; }
+
+    /* Cards & layout */
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 980px){
+      .grid-3{ grid-template-columns: 1fr; }
+    }
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card h3{ margin: 0 0 10px; font-size: 18px; }
+    .card p{ margin: 0; color: var(--muted); line-height: 1.6; }
+    .card::after{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(600px 260px at 20% 0%, rgba(124,92,255,.20), transparent 60%);
+      opacity:.7;
+      pointer-events:none;
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px){ .gallery{ grid-template-columns: 1fr; } }
+
+    .mosaic{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .shot{
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      box-shadow: var(--shadow);
+      position:relative;
+      transform: translateY(10px);
+      opacity: 0;
+      transition: .7s ease;
+    }
+    .shot.in{ transform:none; opacity:1; }
+
+    .shot img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      filter: saturate(1.02) contrast(1.02);
+      transform: scale(1.02);
+      transition: .4s ease;
+    }
+    .shot:hover img{ transform: scale(1.06); }
+
+    .s1{ grid-column: span 7; height: 420px; }
+    .s2{ grid-column: span 5; height: 200px; }
+    .s3{ grid-column: span 5; height: 208px; }
+    .s4{ grid-column: span 7; height: 220px; }
+
+    @media (max-width: 680px){
+      .s1,.s2,.s3,.s4{ grid-column: span 12; height: 260px; }
+    }
+
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+    }
+    .side .card{ padding: 18px; }
+    .chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 12px; }
+    .chip{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Pricing */
+    .price{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap: 12px;
+      margin: 10px 0 0;
+    }
+    .price strong{
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .price span{ color: var(--muted2); font-size: 13px; }
+
+    /* Testimonials */
+    blockquote{
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .who{ margin-top: 10px; color: var(--muted2); font-size: 13px; }
+
+    /* Contact */
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px){ .contact{ grid-template-columns: 1fr; } }
+
+    .field{ display:flex; flex-direction:column; gap: 6px; margin-bottom: 12px; }
+    label{ color: var(--muted2); font-size: 13px; }
+    input, textarea{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      padding: 14px 14px;
+      font: inherit;
+      outline:none;
+    }
+    textarea{ min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus{
+      border-color: rgba(124,92,255,.7);
+      box-shadow: 0 0 0 4px rgba(124,92,255,.14);
+    }
+
+    footer{
+      padding: 30px 0 48px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: var(--muted2);
+    }
+
+    /* Reveal animations */
+    .reveal{
+      transform: translateY(14px);
+      opacity: 0;
+      transition: .75s ease;
+    }
+    .reveal.in{
+      transform:none;
+      opacity:1;
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: 360px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(10,12,20,.72);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      display:none;
+      color: var(--text);
+    }
+
+    /* Tiny helper */
+    .muted{ color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="На главную">
+          <span class="mark">IR</span>
+          <span>IRIS PHOTO</span>
+        </a>
+
+        <nav aria-label="Навигация">
+          <ul>
+            <li><a href="#portfolio">Портфолио</a></li>
+            <li><a href="#services">Съёмки</a></li>
+            <li><a href="#pricing">Цены</a></li>
+            <li><a href="#contact">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-right">
+          <button class="btn burger" id="burger" aria-expanded="false" aria-controls="mobileMenu">Меню</button>
+          <a class="btn primary" href="#contact">Заказать съёмку</a>
+        </div>
+      </div>
+
+      <div class="mobile" id="mobileMenu">
+        <a href="#portfolio">Портфолио</a>
+        <a href="#services">Съёмки</a>
+        <a href="#pricing">Цены</a>
+        <a href="#contact">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="kicker"><span class="kdot"></span> Берлин • портреты, свадьбы, бренды</div>
+          <h1>Фотографии, которые выглядят как кино.</h1>
+          <p class="sub">
+            Я снимаю людей и истории. Мягкий свет, чистые цвета, минимум “постановы”.
+            Хотите кадры, которые хочется пересматривать, а не просто “выложить и забыть”.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#portfolio">Смотреть портфолио</a>
+            <a class="btn" href="#pricing">Прайс</a>
+            <a class="btn" href="#contact">Написать</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>48 ч</strong><span>первые превью</span>
+            </div>
+            <div class="stat">
+              <strong>7–14 дн.</strong><span>готовая серия</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong><span>всегда RAW бэкап</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Большая фото-карточка">
+          <div class="hero-photo" id="heroPhoto"></div>
+          <div class="hero-overlay"></div>
+
+          <div class="hero-info">
+            <div class="glass">
+              <b>Съёмка без стресса</b>
+              <small>Помогаю с позированием и подбором образа. Даже если ты “не фотогеничный”.</small>
+            </div>
+            <div class="glass">
+              <b>Ретушь аккуратная</b>
+              <small>Без пластика. Сохраняю кожу и характер.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="head">
+          <h2 class="reveal">Портфолио</h2>
+          <p class="hint reveal">Сетка “как у Apple”: большие блоки, воздух, эффект появления при скролле.</p>
+        </div>
+
+        <div class="gallery">
+          <div class="mosaic">
+            <a class="shot s1" href="#contact" aria-label="Открыть: портрет">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1600&q=80" alt="Портрет" />
+            </a>
+            <a class="shot s2" href="#contact" aria-label="Открыть: свадьба">
+              <img src="https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=1600&q=80" alt="Свадебная фотография" />
+            </a>
+            <a class="shot s3" href="#contact" aria-label="Открыть: бренд">
+              <img src="https://images.unsplash.com/photo-1520975682030-1d2a34f77b95?auto=format&fit=crop&w=1600&q=80" alt="Бренд съёмка" />
+            </a>
+            <a class="shot s4" href="#contact" aria-label="Открыть: street">
+              <img src="https://images.unsplash.com/photo-1520975681851-7f0ef5e1660a?auto=format&fit=crop&w=1600&q=80" alt="Street фото" />
+            </a>
+          </div>
+
+          <div class="side">
+            <div class="card reveal">
+              <h3>Твой стиль, но лучше</h3>
+              <p>
+                Я не “ломаю” людей под одну картинку. Сначала понимаю задачу:
+                для Instagram, для сайта, для пары, для бренда, для резюме.
+              </p>
+              <div class="chips">
+                <span class="chip">Портрет</span>
+                <span class="chip">Love story</span>
+                <span class="chip">Свадьбы</span>
+                <span class="chip">Бренд-контент</span>
+                <span class="chip">Event</span>
+              </div>
+            </div>
+
+            <div class="card reveal">
+              <h3>Процесс</h3>
+              <p class="muted">
+                1) короткий бриф • 2) референсы • 3) съёмка • 4) превью • 5) финал.
+              </p>
+              <p style="margin-top:10px" class="muted">
+                Если хочешь, могу собрать мудборд, чтобы у вас было “мы хотим вот так”, а не “ну красиво”.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="head">
+          <h2 class="reveal">Съёмки</h2>
+          <p class="hint reveal">Три пакета, которые закрывают 90% запросов. Остальное кастомно.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <h3>Портретная</h3>
+            <p>Для соцсетей, резюме, “обновить себя”. Локация + подсказки по позированию.</p>
+          </div>
+
+          <div class="card reveal">
+            <h3>Love story / свадьба</h3>
+            <p>Естественные эмоции, свет, детали. Можно от 2 часов до полного дня.</p>
+          </div>
+
+          <div class="card reveal">
+            <h3>Бренд / продукт</h3>
+            <p>Контент для сайта и рекламы: предметка, lifestyle, команда, бэкстейдж.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="head">
+          <h2 class="reveal">Цены</h2>
+          <p class="hint reveal">Пример. Потом ты подставишь свои цифры и условия.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <h3>Mini</h3>
+            <p>40 минут • 1 локация • 12 фото в ретуши • превью через 48 часов.</p>
+            <div class="price">
+              <strong>€149</strong>
+              <span>идеально “на аватарки”</span>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3>Classic</h3>
+            <p>1.5 часа • 2 локации • 35 фото в ретуши • подбор образа.</p>
+            <div class="price">
+              <strong>€299</strong>
+              <span>самый популярный</span>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3>Brand</h3>
+            <p>3 часа • концепт + референсы • 70 фото • 3 формата под платформы.</p>
+            <div class="price">
+              <strong>€590</strong>
+              <span>для бизнеса</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section>
+      <div class="container">
+        <div class="head">
+          <h2 class="reveal">Отзывы</h2>
+          <p class="hint reveal">Коротко, по делу. Как на хороших “продуктовых” страницах.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <blockquote>“Я обычно зажимаюсь на камеру. Тут впервые было спокойно, и кадры прям про меня.”</blockquote>
+            <div class="who">Катя • портретная съёмка</div>
+          </div>
+          <div class="card reveal">
+            <blockquote>“Очень чистый цвет и свет. Свадебная серия получилась киношной, но без пафоса.”</blockquote>
+            <div class="who">Стёпа • свадьба</div>
+          </div>
+          <div class="card reveal">
+            <blockquote>“Наконец-то брендовые фото, которые выглядят дорого. Запустили рекламу почти сразу.”</blockquote>
+            <div class="who">Nina Studio • бренд</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="head">
+          <h2 class="reveal">Контакты</h2>
+          <p class="hint reveal">Форма демо: она “отправляет” локально и показывает уведомление.</p>
+        </div>
+
+        <div class="contact">
+          <div class="card reveal">
+            <h3>Напиши, что нужно</h3>
+            <p class="muted">
+              Берлин и окрестности. Иногда выезжаю в другие города.
+              <br><br>
+              Email: <a href="mailto:hello@irisphoto.example"><b>hello@irisphoto.example</b></a><br>
+              Instagram: <a href="#" onclick="return false;"><b>@iris.photo</b></a>
+            </p>
+            <p class="muted" style="margin-top:12px">
+              Быстрее всего: 1) тип съёмки 2) дата 3) пример “какой вайб”.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <form id="contactForm">
+              <div class="field">
+                <label for="name">Имя</label>
+                <input id="name" name="name" placeholder="Как к тебе обращаться" required>
+              </div>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="name@example.com" required>
+              </div>
+
+              <div class="field">
+                <label for="type">Тип съёмки</label>
+                <input id="type" name="type" placeholder="портрет / свадьба / бренд" required>
+              </div>
+
+              <div class="field">
+                <label for="msg">Сообщение</label>
+                <textarea id="msg" name="msg" placeholder="Дата, город, пожелания" required></textarea>
+              </div>
+
+              <button class="btn primary" type="submit">Отправить</button>
+              <p class="muted" style="margin:10px 0 0; font-size:13px; line-height:1.5;">
+                Никакого сервера — просто пример поведения и дизайна.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>© <span id="year"></span> IRIS PHOTO</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#portfolio">Портфолио</a>
+          <a href="#pricing">Цены</a>
+          <a href="#contact">Контакты</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // mobile menu
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (burger){
+      burger.addEventListener('click', () => {
+        const open = mobileMenu.style.display === 'block';
+        mobileMenu.style.display = open ? 'none' : 'block';
+        burger.setAttribute('aria-expanded', String(!open));
+      });
+    }
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // toast
+    const toast = document.getElementById('toast');
+    function showToast(text){
+      toast.textContent = text;
+      toast.style.display = 'block';
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => toast.style.display = 'none', 3200);
+    }
+
+    // form demo
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      showToast(`Отправлено (демо): ${data.name}. Я отвечу на ${data.email}`);
+      form.reset();
+    });
+
+    // reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries){
+        if (e.isIntersecting) e.target.classList.add('in');
+      }
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .shot').forEach(el => io.observe(el));
+
+    // gentle parallax for hero image
+    const hero = document.getElementById('heroPhoto');
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    function onScroll(){
+      const y = window.scrollY || 0;
+      // move up a bit while scrolling; small amount to feel "alive"
+      const p = clamp(-y * 0.10, -34, 0);
+      hero.style.setProperty('--p', p + 'px');
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  </script>
+</body>
+</html>
